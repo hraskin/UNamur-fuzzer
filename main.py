@@ -1,7 +1,6 @@
 import argparse
 
-from fuzzer.experiment import baseline_oracle, launch, ExpInfo, invalid_oracle, stress_oracle, compare_oracle, \
-    compare_alternation_oracle
+from fuzzer.experiment import baseline_oracle, launch, ExpInfo, invalid_oracle, compare_oracle, compare_alternation_oracle
 
 # See README.md for more information on the experiments
 EXPERIMENTS = {
@@ -29,9 +28,9 @@ EXPERIMENTS = {
         "test": compare_alternation_oracle,
         "cmd": [["jq", "-cn"], ["jaq", "-cn"]]
     },
-    "jq_uri_exp": {
-        "test": baseline_oracle,
-        "cmd": ["jq", "-c", "tojson | @uri | @urid | fromjson"]
+    "uri_compare_exp": {
+        "test": compare_oracle,
+        "cmd": [["jq", "-c", "tojson | @uri | @urid | fromjson"], ["jaq", "-c", "tojson | @uri | @urid | fromjson"]]
     }
 }
 

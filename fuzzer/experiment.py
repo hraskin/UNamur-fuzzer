@@ -72,6 +72,7 @@ def compare_oracle(tree, cmds):
     """
     Oracle for the comparison of two JSON parser.
     Takes fuzz tree input, sends it to the parsers and compares the output or checks with one of the parsers crashed.
+    Additionally, checks if the output match the expected output.
 
     :param tree: tree of the fuzz to test (input)
     :param cmds: commands to send to the parsers
@@ -79,10 +80,12 @@ def compare_oracle(tree, cmds):
     out1, code1, err1 = call_cmd(tree, cmds[0])
     out2, code2, err2 = call_cmd(tree, cmds[1])
 
+    expected = json.loads(str(tree))
+
     if code1 != code2 or code1 != 0:
         raise ValueError(f"Unexpected results: ({code1}) {err1} vs ({code2}) {err2}")
 
-    if not equivalent(json.loads(out1), json.loads(out2)):
+    if not equivalent(json.loads(out1), json.loads(out2)) or not equivalent(expected, json.loads(out1)):
         raise ValueError(f"Inconsistent outputs: {out1} vs {out2}")
 
 
