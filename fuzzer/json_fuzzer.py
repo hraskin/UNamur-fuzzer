@@ -9,6 +9,9 @@ MAX_POP = 200
 
 
 class JsonFuzzer:
+    """
+    Code source form TP7 (author: Lucas Berg)
+    """
     def __init__(self, grammar_path):
         with open(grammar_path, "r") as f:
             self.fandango = Fandango(f.read())
