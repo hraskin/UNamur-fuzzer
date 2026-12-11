@@ -26,9 +26,9 @@
 
 <number>     ::= <integer> <fraction> <exponent>
 
-<integer>    ::= <digit> | <onenine> <digits> | "-" <digit> | "-" <onenine> <digits>
+<integer>    ::= "-"? <digit> | "-"? <onenine> <digits>
 
-<digits>     ::= <digit> | <digit> <digits>
+<digits>     ::= <digit>+
 
 <digit>      ::= "0" | <onenine>
 
